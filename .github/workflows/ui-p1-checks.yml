@@ -1,0 +1,25 @@
+name: UI P1 checks
+
+# Enforces the phone constant and the UI P1 form/call-bar checks on every PR:
+# the committed pages must match scripts/site-phone.mjs, and the 3-field
+# inquiry form + mobile call bar checks must pass. Node only, no browser.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-p1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Phone constant matches the committed pages
+        run: node scripts/sync-phone.mjs --check
+      - name: UI P1 checks (3-field form, call bar, tel: constant)
+        run: node scripts/check-ui-p1.mjs
