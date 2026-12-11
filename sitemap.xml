@@ -21,6 +21,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://phoenixavstaffing.com/av-staffing-san-diego/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phoenixavstaffing.com/av-staffing-southern-california/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phoenixavstaffing.com/av-staffing-las-vegas/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phoenixavstaffing.com/av-staffing-boise/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://phoenixavstaffing.com/terms/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
