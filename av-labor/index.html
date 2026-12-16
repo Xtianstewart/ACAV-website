@@ -840,6 +840,25 @@
       .hero-media { transform: none !important; }
       .marquee-track { animation-play-state: paused !important; transform: none !important; }
     }
+
+    /* UI P1-6: persistent mobile call bar (<=768px only). Body padding equals
+       the bar height (incl. safe area) so it never covers submits or footer links. */
+    :root { --call-bar-h: 56px; }
+    .call-bar { display: none; }
+    @media (max-width: 768px) {
+      .call-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+        display: flex; align-items: center; justify-content: center; gap: 12px;
+        box-sizing: content-box; height: var(--call-bar-h);
+        padding: 0 16px env(safe-area-inset-bottom, 0px);
+        background: #f6f5f1; color: #0d0d0d; box-shadow: inset 0 1px 0 #0d0d0d;
+        font-family: "Barlow Condensed", sans-serif; font-size: 20px; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+      }
+      .call-bar:active { background: #0d0d0d; color: #f6f5f1; }
+      .call-bar:focus-visible { outline: 3px solid #0d0d0d; outline-offset: -6px; }
+      body { padding-bottom: calc(var(--call-bar-h) + env(safe-area-inset-bottom, 0px)); }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -1051,35 +1070,9 @@
                 <span class="field-error" id="error-name"></span>
               </div>
               <div class="form-field">
-                <label for="inquiry-company">Company <span class="optional">/ optional</span></label>
-                <input id="inquiry-company" name="company" type="text" autocomplete="organization" placeholder="Company or production" maxlength="120" aria-describedby="error-company">
-                <span class="field-error" id="error-company"></span>
-              </div>
-              <div class="form-field">
-                <label for="inquiry-email">Email</label>
-                <input id="inquiry-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Where we should reply" required maxlength="254" aria-describedby="error-email">
-                <span class="field-error" id="error-email"></span>
-              </div>
-              <div class="form-field">
-                <label for="inquiry-phone">Phone <span class="optional">/ optional</span></label>
-                <input id="inquiry-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Best callback number" maxlength="30" aria-describedby="error-phone">
-                <span class="field-error" id="error-phone"></span>
-              </div>
-              <div class="form-field">
-                <label for="inquiry-date">Event date <span class="optional">/ optional</span></label>
-                <input id="inquiry-date" name="event_date" type="date" aria-describedby="error-date">
-                <span class="field-error" id="error-date"></span>
-              </div>
-              <div class="form-field">
-                <label for="inquiry-hear">How did you hear about us? <span class="optional">/ optional</span></label>
-                <select id="inquiry-hear" name="hear_about_us">
-                  <option value="">Select one</option>
-                  <option value="Google search">Google search</option>
-                  <option value="Referral">Referral</option>
-                  <option value="Repeat client">Repeat client</option>
-                  <option value="Instagram">Instagram</option>
-                  <option value="Other">Other</option>
-                </select>
+                <label for="inquiry-contact">Email or phone</label>
+                <input id="inquiry-contact" name="contact" type="text" autocomplete="email" placeholder="Where we should reply" required maxlength="254" aria-describedby="error-contact">
+                <span class="field-error" id="error-contact"></span>
               </div>
               <div class="form-field full">
                 <label for="inquiry-message">What do you need?</label>
@@ -1105,6 +1098,8 @@
           <span>Audio · Video · Lighting</span>
                   <span><a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy Policy</a></span>
         </footer>
+  <a class="call-bar" href="tel:+14803300543" aria-label="Call ACAV LLC: 480-330-0543"><span aria-hidden="true">Call</span> 480-330-0543</a>
+  <script src="/js/inquiry-contact.js"></script>
   <script>
     (function () {
       var toggle = document.querySelector('.menu-toggle');
@@ -1156,9 +1151,9 @@
           if (!value) return setFieldError(field, 'Please enter your name.');
           if (value.length < 2) return setFieldError(field, 'Please enter at least 2 characters.');
         }
-        if (field.name === 'email') {
-          if (!value) return setFieldError(field, 'Please enter your email.');
-          if (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setFieldError(field, 'Please enter a valid email address.');
+        if (field.name === 'contact') {
+          if (!value) return setFieldError(field, 'Please enter your email or phone.');
+          if (!window.ACAVInquiry.classifyContact(value).kind) return setFieldError(field, 'Please enter a valid email or a phone number with at least 10 digits.');
         }
         if (field.name === 'message') {
           if (!value) return setFieldError(field, 'Please describe what you need.');
@@ -1204,6 +1199,11 @@
         submitLabel.textContent = 'Sending…';
         formStatus.textContent = 'Sending your request…';
         var formData = new FormData(inquiryForm);
+        // One "Email or phone" field (name="contact"); also send it under the
+        // relay's existing email / phone key so the downstream inbox keeps working.
+        var contact = window.ACAVInquiry.classifyContact(formData.get('contact'));
+        formData.set('contact', contact.value);
+        if (contact.kind) formData.set(contact.kind, contact.value);
         if (tsToken) formData.set('cf-turnstile-response', tsToken);
         var body = new URLSearchParams(formData).toString();
         var postUrl = inquiryForm.getAttribute('action').split('?')[0] || '/';

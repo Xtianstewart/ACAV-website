@@ -14,12 +14,22 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE_PHONE } from './site-phone.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
 const pass = (msg) => console.log(`PASS  ${msg}`);
 const fail = (msg) => { failures++; console.log(`FAIL  ${msg}`); };
 const read = (p) => readFileSync(join(root, p), 'utf8');
+
+// UI P1-5 (supersedes the seo-buildout "How did you hear about us?" field):
+// the inquiry form is exactly Name + "Email or phone" + "What do you need?".
+const threeFieldForm = (label, page) => {
+  const form = (/<form class="inquiry-form"[\s\S]*?<\/form>/.exec(page) || [''])[0];
+  const names = [...form.matchAll(/<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
+  if (JSON.stringify(names) === JSON.stringify(['name', 'contact', 'message'])) pass(`${label} form: exactly 3 fields (name, contact, message)`);
+  else fail(`${label} form: fields are ${JSON.stringify(names)}`);
+};
 
 // --- index.html -------------------------------------------------------------
 const html = read('index.html');
@@ -132,8 +142,7 @@ if (locs.every((l) => l.startsWith('https://phoenixavstaffing.com/') && !l.toLow
 }
 
 // --- Measurement + inbound link on the homepage (Job 2 PR 2) ------------------
-if (html.includes('name="hear_about_us"')) pass('homepage form: "How did you hear about us?" field present');
-else fail('homepage form: hear_about_us field missing');
+threeFieldForm('homepage', html);
 for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
   if (html.includes(`'${ev}'`)) pass(`homepage: Umami event wired: ${ev}`);
   else fail(`homepage: Umami event missing: ${ev}`);
@@ -171,11 +180,10 @@ if (!existsSync(join(root, 'av-labor/index.html'))) {
   else fail('av-labor: "500+" shows claim missing');
   if (av.includes('Crew confirmed within 24 hours, guaranteed')) pass('av-labor: approved 24-hour claim present');
   else fail('av-labor: approved claim missing ("Crew confirmed within 24 hours, guaranteed")');
-  if (av.includes('name="hear_about_us"')) pass('av-labor form: "How did you hear about us?" field present');
-  else fail('av-labor form: hear_about_us field missing');
+  threeFieldForm('av-labor', av);
   if (av.includes('script.google.com/macros/s/')) pass('av-labor form: posts to the Apps Script relay');
   else fail('av-labor form: Apps Script action missing');
-  if (av.includes('href="tel:+14803300543"')) pass('av-labor: click-to-call 480-330-0543 present');
+  if (av.includes(`href="${SITE_PHONE.href}"`)) pass(`av-labor: click-to-call ${SITE_PHONE.display} present`);
   else fail('av-labor: click-to-call link missing');
   for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
     if (av.includes(`'${ev}'`)) pass(`av-labor: Umami event wired: ${ev}`);
@@ -279,11 +287,10 @@ if (!existsSync(join(root, 'av-staffing/index.html'))) {
   else fail('av-staffing: insured framing missing');
   if (st.includes('Request a quote') && !st.includes('Request crew') && !st.toLowerCase().includes('call sheet')) pass('av-staffing: request-a-quote CTA; /av-labor/ language ("Request crew", "call sheet") kept out');
   else fail('av-staffing: CTA / differentiation problem');
-  if (st.includes('name="hear_about_us"')) pass('av-staffing form: "How did you hear about us?" field present');
-  else fail('av-staffing form: hear_about_us field missing');
+  threeFieldForm('av-staffing', st);
   if (st.includes('script.google.com/macros/s/')) pass('av-staffing form: posts to the Apps Script relay');
   else fail('av-staffing form: Apps Script action missing');
-  if (st.includes('href="tel:+14803300543"')) pass('av-staffing: click-to-call 480-330-0543 present');
+  if (st.includes(`href="${SITE_PHONE.href}"`)) pass(`av-staffing: click-to-call ${SITE_PHONE.display} present`);
   else fail('av-staffing: click-to-call link missing');
   for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
     if (st.includes(`'${ev}'`)) pass(`av-staffing: Umami event wired: ${ev}`);
@@ -363,11 +370,10 @@ if (!existsSync(join(root, 'event-staffing-phoenix/index.html'))) {
   else fail('event-staffing-phoenix: insured framing missing');
   if (es.includes('Request a quote') && !es.includes('Request crew') && !es.toLowerCase().includes('call sheet')) pass('event-staffing-phoenix: request-a-quote CTA; /av-labor/ language ("Request crew", "call sheet") kept out');
   else fail('event-staffing-phoenix: CTA / differentiation problem');
-  if (es.includes('name="hear_about_us"')) pass('event-staffing-phoenix form: "How did you hear about us?" field present');
-  else fail('event-staffing-phoenix form: hear_about_us field missing');
+  threeFieldForm('event-staffing-phoenix', es);
   if (es.includes('script.google.com/macros/s/')) pass('event-staffing-phoenix form: posts to the Apps Script relay');
   else fail('event-staffing-phoenix form: Apps Script action missing');
-  if (es.includes('href="tel:+14803300543"')) pass('event-staffing-phoenix: click-to-call 480-330-0543 present');
+  if (es.includes(`href="${SITE_PHONE.href}"`)) pass(`event-staffing-phoenix: click-to-call ${SITE_PHONE.display} present`);
   else fail('event-staffing-phoenix: click-to-call link missing');
   for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
     if (es.includes(`'${ev}'`)) pass(`event-staffing-phoenix: Umami event wired: ${ev}`);
@@ -466,7 +472,7 @@ for (const agent of ['OAI-SearchBot', 'GPTBot']) {
 if (existsSync(join(root, 'llms.txt'))) pass('llms.txt exists at the site root');
 else fail('llms.txt missing at the site root');
 const llms = existsSync(join(root, 'llms.txt')) ? read('llms.txt') : '';
-for (const fact of ['ACAV LLC', '4237 N 11th St', 'Phoenix, AZ 85014', '480-330-0543', 'info@phoenixavstaffing.com',
+for (const fact of ['ACAV LLC', '4237 N 11th St', 'Phoenix, AZ 85014', SITE_PHONE.display, 'info@phoenixavstaffing.com',
   'Event management company',
   'Tier 1 – Basic Support', 'Tier 2 – Skilled Technicians', 'Tier 3 – Lead Operators']) {
   if (llms.includes(fact)) pass(`llms.txt states: ${fact}`);
@@ -498,9 +504,9 @@ for (const [label, path] of BIZ_PAGES) {
     && b.address.addressLocality === 'Phoenix'
     && b.address.addressRegion === 'AZ'
     && b.address.postalCode === '85014'
-    && typeof b.telephone === 'string' && b.telephone.includes('480-330-0543')
+    && typeof b.telephone === 'string' && b.telephone === SITE_PHONE.schema
     && b.email === 'info@phoenixavstaffing.com');
-  if (bizParseOk && good) pass(`${label}: business JSON-LD carries the exact facts (ACAV LLC, 4237 N 11th St, Phoenix AZ 85014, 480-330-0543, info@phoenixavstaffing.com)`);
+  if (bizParseOk && good) pass(`${label}: business JSON-LD carries the exact facts (ACAV LLC, 4237 N 11th St, Phoenix AZ 85014, ${SITE_PHONE.display}, info@phoenixavstaffing.com)`);
   else fail(`${label}: business JSON-LD missing or facts mismatch (${biz.length} business block(s) found)`);
 }
 
