@@ -49,7 +49,7 @@ checkPage('terms/index.html', 'https://phoenixavstaffing.com/terms', 'Terms of U
   'laws of the State of Arizona',
   '9. Changes',
   '10. Contact',
-  'info@phoenixavstaffing.com · 480-330-0543',
+  'info@phoenixavstaffing.com · 855-554-0444',
 ]);
 
 checkPage('privacy/index.html', 'https://phoenixavstaffing.com/privacy', 'Privacy Policy', [
@@ -69,7 +69,7 @@ checkPage('privacy/index.html', 'https://phoenixavstaffing.com/privacy', 'Privac
   'anyone under 18',
   '8. Changes',
   '9. Contact',
-  'info@phoenixavstaffing.com · 480-330-0543',
+  'info@phoenixavstaffing.com · 855-554-0444',
 ]);
 
 checkPage('crew-ready/index.html', 'https://phoenixavstaffing.com/crew-ready', 'Crew Ready', [

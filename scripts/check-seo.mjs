@@ -175,7 +175,7 @@ if (!existsSync(join(root, 'av-labor/index.html'))) {
   else fail('av-labor form: hear_about_us field missing');
   if (av.includes('script.google.com/macros/s/')) pass('av-labor form: posts to the Apps Script relay');
   else fail('av-labor form: Apps Script action missing');
-  if (av.includes('href="tel:+14803300543"')) pass('av-labor: click-to-call 480-330-0543 present');
+  if (av.includes('href="tel:+18555540444"')) pass('av-labor: click-to-call 855-554-0444 present');
   else fail('av-labor: click-to-call link missing');
   for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
     if (av.includes(`'${ev}'`)) pass(`av-labor: Umami event wired: ${ev}`);
@@ -283,7 +283,7 @@ if (!existsSync(join(root, 'av-staffing/index.html'))) {
   else fail('av-staffing form: hear_about_us field missing');
   if (st.includes('script.google.com/macros/s/')) pass('av-staffing form: posts to the Apps Script relay');
   else fail('av-staffing form: Apps Script action missing');
-  if (st.includes('href="tel:+14803300543"')) pass('av-staffing: click-to-call 480-330-0543 present');
+  if (st.includes('href="tel:+18555540444"')) pass('av-staffing: click-to-call 855-554-0444 present');
   else fail('av-staffing: click-to-call link missing');
   for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
     if (st.includes(`'${ev}'`)) pass(`av-staffing: Umami event wired: ${ev}`);
@@ -367,7 +367,7 @@ if (!existsSync(join(root, 'event-staffing-phoenix/index.html'))) {
   else fail('event-staffing-phoenix form: hear_about_us field missing');
   if (es.includes('script.google.com/macros/s/')) pass('event-staffing-phoenix form: posts to the Apps Script relay');
   else fail('event-staffing-phoenix form: Apps Script action missing');
-  if (es.includes('href="tel:+14803300543"')) pass('event-staffing-phoenix: click-to-call 480-330-0543 present');
+  if (es.includes('href="tel:+18555540444"')) pass('event-staffing-phoenix: click-to-call 855-554-0444 present');
   else fail('event-staffing-phoenix: click-to-call link missing');
   for (const ev of ['quote_form_submit', 'click_to_call', 'quote_button_click']) {
     if (es.includes(`'${ev}'`)) pass(`event-staffing-phoenix: Umami event wired: ${ev}`);
@@ -466,7 +466,7 @@ for (const agent of ['OAI-SearchBot', 'GPTBot']) {
 if (existsSync(join(root, 'llms.txt'))) pass('llms.txt exists at the site root');
 else fail('llms.txt missing at the site root');
 const llms = existsSync(join(root, 'llms.txt')) ? read('llms.txt') : '';
-for (const fact of ['ACAV LLC', '4237 N 11th St', 'Phoenix, AZ 85014', '480-330-0543', 'info@phoenixavstaffing.com',
+for (const fact of ['ACAV LLC', '4237 N 11th St', 'Phoenix, AZ 85014', '855-554-0444', 'info@phoenixavstaffing.com',
   'Event management company',
   'Tier 1 – Basic Support', 'Tier 2 – Skilled Technicians', 'Tier 3 – Lead Operators']) {
   if (llms.includes(fact)) pass(`llms.txt states: ${fact}`);
@@ -498,9 +498,9 @@ for (const [label, path] of BIZ_PAGES) {
     && b.address.addressLocality === 'Phoenix'
     && b.address.addressRegion === 'AZ'
     && b.address.postalCode === '85014'
-    && typeof b.telephone === 'string' && b.telephone.includes('480-330-0543')
+    && typeof b.telephone === 'string' && b.telephone.includes('855-554-0444')
     && b.email === 'info@phoenixavstaffing.com');
-  if (bizParseOk && good) pass(`${label}: business JSON-LD carries the exact facts (ACAV LLC, 4237 N 11th St, Phoenix AZ 85014, 480-330-0543, info@phoenixavstaffing.com)`);
+  if (bizParseOk && good) pass(`${label}: business JSON-LD carries the exact facts (ACAV LLC, 4237 N 11th St, Phoenix AZ 85014, 855-554-0444, info@phoenixavstaffing.com)`);
   else fail(`${label}: business JSON-LD missing or facts mismatch (${biz.length} business block(s) found)`);
 }
 
