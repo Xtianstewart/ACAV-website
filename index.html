@@ -100,6 +100,64 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://phoenixavstaffing.com/#faq",
+    "url": "https://phoenixavstaffing.com/",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does ACAV LLC do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ACAV LLC provides professional AV labor, event staffing, stagehands and audio, video and lighting production crews throughout Arizona. Clients can request one role, a department or a layered crew that combines basic support, skilled technicians and lead operators for load-in, rehearsal, show and strike."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does AV labor cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Full day rates start at $350 for Tier 1 Basic Support, $650 for Tier 2 Skilled Technicians and $1000 for Tier 3 Lead Operators — all estimates. Every call is documented in a written work order with confirmed rates before show day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast is a crew confirmed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Crew confirmed within 24 hours, guaranteed, once the quote is approved — names, roles and call times locked before event day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are ACAV crews insured?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ACAV crews are insured, and certificates of insurance are issued on request, naming your company as certificate holder and additional insured."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ACAV supply the equipment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ACAV provides AV labor only — no gear markup. Your AV company or the venue supplies the equipment; we supply the crew."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does ACAV work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ACAV is based in Phoenix and works everywhere in Arizona — the Valley, Tucson, Flagstaff, Yuma and communities across all 15 counties. Beyond Arizona, ACAV also staffs San Diego, Southern California, Las Vegas and Boise."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -909,6 +967,14 @@
       .hero-media { transform: none !important; }
       .marquee-track { animation-play-state: paused !important; transform: none !important; }
     }
+
+    /* FAQ list (Phoenix teardown PR-B, 2026-12-18): same rules as the market pages. */
+    .faq-list { display: grid; gap: 38px; margin-top: 60px; }
+    .faq-item h3 { margin: 0 0 12px; font-family: "Barlow Condensed", sans-serif; font-size: clamp(25px, 2.4vw, 33px); font-weight: 600; line-height: 1.08; }
+    .faq-item p { margin: 0; max-width: 820px; color: var(--muted); font-size: 19px; }
+    @media (max-width: 640px) {
+      .faq-item p { font-size: 17px; }
+    }
   </style>
 <script defer src="https://umami.anidem.net/script.js" data-website-id="18d167fb-757a-4606-a0d5-b55f6b9f2c99"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
@@ -1180,6 +1246,43 @@
             <p class="areas-intro areas-statement">Based in Phoenix. Working everywhere in Arizona — from the Valley to Tucson, Flagstaff to Yuma, and every venue in between.</p>
             <p class="areas-scope">Share the event type, dates, venue, schedule and crew needs. ACAV matches the right mix of Tier 1 hands, Tier 2 techs and Tier 3 leads, then locks the scope, written work order and confirmed rates before show day.</p>
             <p class="areas-scope">Beyond Arizona: <a href="/av-staffing-san-diego/">AV staffing in San Diego</a>, <a href="/av-staffing-southern-california/">AV staffing in Southern California</a>, <a href="/av-staffing-las-vegas/">AV labor in Las Vegas</a> and <a href="/av-staffing-boise/">AV staffing in Boise</a> — the same crews, tiers and written work orders, booked from one call.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="faq" aria-labelledby="faq-title">
+      <div class="about-layout wrap">
+        <div class="about-side reveal">
+          <p class="eyebrow">Questions clients ask</p>
+        </div>
+        <div class="about-copy reveal delay">
+          <h2 id="faq-title" class="display">AV labor in Arizona, <em>answered.</em></h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>What does ACAV LLC do?</h3>
+              <p>ACAV LLC provides professional AV labor, event staffing, stagehands and audio, video and lighting production crews throughout Arizona. Clients can request one role, a department or a layered crew that combines basic support, skilled technicians and lead operators for load-in, rehearsal, show and strike.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How much does AV labor cost?</h3>
+              <p>Full day rates start at $350 for Tier 1 Basic Support, $650 for Tier 2 Skilled Technicians and $1000 for Tier 3 Lead Operators — all estimates. Every call is documented in a written work order with confirmed rates before show day.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How fast is a crew confirmed?</h3>
+              <p>Crew confirmed within 24 hours, guaranteed, once the quote is approved — names, roles and call times locked before event day.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Are ACAV crews insured?</h3>
+              <p>Yes. ACAV crews are insured, and certificates of insurance are issued on request, naming your company as certificate holder and additional insured.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does ACAV supply the equipment?</h3>
+              <p>No. ACAV provides AV labor only — no gear markup. Your AV company or the venue supplies the equipment; we supply the crew.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Where does ACAV work?</h3>
+              <p>ACAV is based in Phoenix and works everywhere in Arizona — the Valley, Tucson, Flagstaff, Yuma and communities across all 15 counties. Beyond Arizona, ACAV also staffs San Diego, Southern California, Las Vegas and Boise.</p>
+            </div>
           </div>
         </div>
       </div>
