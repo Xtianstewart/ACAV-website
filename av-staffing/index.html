@@ -840,6 +840,23 @@
       .hero-media { transform: none !important; }
       .marquee-track { animation-play-state: paused !important; transform: none !important; }
     }
+
+    /* FAQ list (Phoenix teardown PR-B, 2026-12-18): same rules as the market pages. */
+    .faq-list { display: grid; gap: 38px; margin-top: 60px; }
+    .faq-item h3 { margin: 0 0 12px; font-family: "Barlow Condensed", sans-serif; font-size: clamp(25px, 2.4vw, 33px); font-weight: 600; line-height: 1.08; }
+    .faq-item p { margin: 0; max-width: 820px; color: var(--muted); font-size: 19px; }
+    @media (max-width: 640px) {
+      .faq-item p { font-size: 17px; }
+    }
+    /* Role matrix (Phoenix teardown PR-B, 2026-12-18). */
+    .role-matrix-wrap { margin-top: 60px; overflow-x: auto; }
+    .role-matrix { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+    .role-matrix th, .role-matrix td { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+    .role-matrix thead th { border-top: 0; color: var(--muted); font: 500 12px/1.45 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .role-matrix tbody th { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 600; line-height: 1.08; }
+    .role-matrix tbody th small { display: block; margin-top: 6px; color: var(--muted); font: 500 12px/1.45 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .role-matrix td { color: var(--muted); }
+    .role-matrix-note { margin: 28px 0 0; max-width: 820px; color: var(--muted); font-size: 17px; }
   </style>
   <script type="application/ld+json">
   {
@@ -869,6 +886,64 @@
       ]
     },
     "areaServed": ["Phoenix", "Scottsdale", "Mesa", "Tempe", "Chandler", "Glendale", "Arizona"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://phoenixavstaffing.com/av-staffing/#faq",
+    "url": "https://phoenixavstaffing.com/av-staffing/",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does ACAV staff for events in Phoenix?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Event labor, by tier: stagehands, scenic, loaders, utility techs, floats and set / strike techs in Tier 1 Essential Crew; audio, video and lighting techs, camera operators, breakout techs and playback ops in Tier 2 Production Crew; and department leads, show callers, FOH operators, technical directors and stage managers in Tier 3 Show Crew. Every tier includes scheduling, coordination and a working lead on site."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does AV staffing cost in Phoenix?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Full day rates start at $350 for Tier 1 Essential Crew, $650 for Tier 2 Production Crew and $1000 for Tier 3 Show Crew — all estimates. Final quotes depend on event scope, dates, location, crew size and schedule, and rates are locked in a written work order before event day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast is a crew confirmed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Crew confirmed within 24 hours, guaranteed, once the quote is approved — names, roles and call times locked before event day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are ACAV crews insured?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ACAV crews are insured, and certificates of insurance are issued on request, naming your company as certificate holder and additional insured."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide the AV equipment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ACAV provides labor only — no gear markup. Your AV company or the venue supplies the equipment; we supply the crew."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What areas do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Coverage is valleywide across the Phoenix metro — an event in Scottsdale, Tempe, Mesa or Glendale staffs from the same bench — and the service area is statewide across Arizona."
+        }
+      }
+    ]
   }
   </script>
   <script defer src="https://umami.anidem.net/script.js" data-website-id="18d167fb-757a-4606-a0d5-b55f6b9f2c99"></script>
@@ -912,6 +987,23 @@
             <a class="button" href="#contact">Request a quote <span class="arrow" aria-hidden="true">→</span></a>
             <a class="button" href="tel:+18555540444">Call 855-554-0444</a>
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="quick-answer" aria-labelledby="quick-answer-title">
+      <div class="about-layout wrap">
+        <div class="about-side reveal">
+          <p class="eyebrow">Quick answer</p>
+        </div>
+        <div class="about-copy reveal delay">
+          <h2 id="quick-answer-title" class="display">How AV staffing in Phoenix <em>works with ACAV.</em></h2>
+          <div class="about-grid">
+            <p><strong>What we staff.</strong> The labor for your event: stagehands, audio, video and lighting technicians, camera operators, show callers and working leads, matched to your program by tier. ACAV provides labor only — no gear markup. Your AV company or the venue supplies the equipment; we supply the crew.</p>
+            <p><strong>How it works.</strong> Send the date, venue and program. We send a quote with rates in writing. Once you approve it: crew confirmed within 24 hours, guaranteed, with rates locked in a written work order and a working lead on site as your single point of contact.</p>
+            <p><strong>What it costs.</strong> Full day rates start at $350 for Essential Crew, $650 for Production Crew and $1000 for Show Crew — all estimates. Every show is quoted before it is booked.</p>
+            <p><strong>Where.</strong> Valleywide across the Phoenix metro, including <a href="/av-staffing-scottsdale/">AV staffing in Scottsdale</a>, and statewide across Arizona. Crews are insured, with certificates handled before event day.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1042,6 +1134,30 @@
       </div>
     </section>
 
+    <section class="about" id="roles" aria-labelledby="roles-title">
+      <div class="about-layout wrap">
+        <div class="about-side reveal">
+          <p class="eyebrow">Role matrix</p>
+        </div>
+        <div class="about-copy reveal delay">
+          <h2 id="roles-title" class="display">Every role we staff, <em>by tier.</em></h2>
+          <div class="role-matrix-wrap">
+            <table class="role-matrix" aria-label="ACAV crew roles by tier, with full day starting rates (estimates)">
+              <thead>
+                <tr><th scope="col">Tier</th><th scope="col">Built for</th><th scope="col">Roles staffed</th><th scope="col">Full day rates starting at</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Essential Crew<small>Tier / 01</small></th><td>A single room or stage: meetings, receptions and single-stage events</td><td>Stagehands, Loaders, Scenic, Utility techs, Floats, Set / strike techs</td><td>$350 · Estimate</td></tr>
+                <tr><th scope="row">Production Crew<small>Tier / 02</small></th><td>Multi-room programs: a general session and its breakouts</td><td>Audio techs, Video techs, Lighting techs, LED techs, Camera operators, Breakout techs, Playback ops</td><td>$650 · Estimate</td></tr>
+                <tr><th scope="row">Show Crew<small>Tier / 03</small></th><td>Headline days: buyouts, galas and big programs run end to end</td><td>Department engineers, Department leads, Show callers, FOH operators, Technical directors, Stage managers</td><td>$1000 · Estimate</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="role-matrix-note">Every tier includes scheduling, coordination and a working lead. All pricing is estimated; final quotes depend on event scope, dates, location, crew size and schedule. Need a stagehand-only call? See <a href="/stagehands-phoenix/">stagehands in Phoenix</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="about" aria-labelledby="process-title">
       <div class="about-layout wrap">
         <div class="about-side reveal">
@@ -1075,6 +1191,43 @@
           <div class="about-grid">
             <p>And more — coverage is valleywide across the Phoenix metro, so an event in Scottsdale, Tempe, Mesa or Glendale staffs from the same bench.</p>
             <p>Producing the show in-house instead? Production companies and AV vendors book <a href="/av-labor/">subcontract and overflow AV labor</a> under their own call. For local events specifically, see <a href="/event-staffing-phoenix/">event staffing in Phoenix</a>. For the full picture, start at the <a href="/">ACAV homepage</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="faq" aria-labelledby="faq-title">
+      <div class="about-layout wrap">
+        <div class="about-side reveal">
+          <p class="eyebrow">Questions planners ask</p>
+        </div>
+        <div class="about-copy reveal delay">
+          <h2 id="faq-title" class="display">AV staffing in Phoenix, <em>answered.</em></h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>What does ACAV staff for events in Phoenix?</h3>
+              <p>Event labor, by tier: stagehands, scenic, loaders, utility techs, floats and set / strike techs in Tier 1 Essential Crew; audio, video and lighting techs, camera operators, breakout techs and playback ops in Tier 2 Production Crew; and department leads, show callers, FOH operators, technical directors and stage managers in Tier 3 Show Crew. Every tier includes scheduling, coordination and a working lead on site.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How much does AV staffing cost in Phoenix?</h3>
+              <p>Full day rates start at $350 for Tier 1 Essential Crew, $650 for Tier 2 Production Crew and $1000 for Tier 3 Show Crew — all estimates. Final quotes depend on event scope, dates, location, crew size and schedule, and rates are locked in a written work order before event day.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How fast is a crew confirmed?</h3>
+              <p>Crew confirmed within 24 hours, guaranteed, once the quote is approved — names, roles and call times locked before event day.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Are ACAV crews insured?</h3>
+              <p>Yes. ACAV crews are insured, and certificates of insurance are issued on request, naming your company as certificate holder and additional insured.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Do you provide the AV equipment?</h3>
+              <p>No. ACAV provides labor only — no gear markup. Your AV company or the venue supplies the equipment; we supply the crew.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What areas do you cover?</h3>
+              <p>Coverage is valleywide across the Phoenix metro — an event in Scottsdale, Tempe, Mesa or Glendale staffs from the same bench — and the service area is statewide across Arizona.</p>
+            </div>
           </div>
         </div>
       </div>
