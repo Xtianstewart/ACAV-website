@@ -41,6 +41,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://phoenixavstaffing.com/stagehands-phoenix/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phoenixavstaffing.com/av-staffing-scottsdale/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://phoenixavstaffing.com/about/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
